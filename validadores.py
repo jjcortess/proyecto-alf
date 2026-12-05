@@ -163,7 +163,7 @@ def validar_linea(linea):
         return None
 
     prod = campos[4]
-    if prod is None:
+    if not prod:
         return None
 
     precio = validar_precio(campos[5])
