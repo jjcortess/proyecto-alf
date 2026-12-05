@@ -1,5 +1,3 @@
-import re
-import sys
 import constantes as const
 
 
@@ -18,7 +16,7 @@ def validar_nif(campo):
 
     coincidencia = const.ER_NIF.fullmatch(campo)
 
-    if coincidencia != None:
+    if coincidencia is not None:
         cuerpo = coincidencia.group("cuerpo")
         letra = coincidencia.group("letra")
     else: 

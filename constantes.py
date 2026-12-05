@@ -53,7 +53,7 @@ ER_NIF = re.compile(r"(?P<cuerpo>[XYZ]\d{7}|\d{8})-(?P<letra>[TRWAGMYFPDXBNJZSQV
 ER_PRECIO = re.compile(r"(0|[1-9]\d*)(\.\d+)?[€$]")
 
 ER_TIEMPO_F1 = re.compile(r"(?P<anio>\d{4})-(?P<mes>0[1-9]|1[0-2])-(?P<dia>0[1-9]|[12]\d|3[01]) +(?P<hora>[01]\d|2[0-3]):(?P<minuto>[0-5]\d)")
-ER_TIEMPO_F2 = re.compile(r"((?i)?P<mes>January|February|March|April|May|June|July|August|September|October|November|December) +(?P<dia>[1-9]|[12]\d|3[01]), +(?P<anio>[1-9]\d{0,3}) +(?P<hora>[1-9]|1[0-2]):(?P<minuto>[0-5]\d) +(?P<ampm>am|pm)")
+ER_TIEMPO_F2 = re.compile(r"(?i)(?P<mes>January|February|March|April|May|June|July|August|September|October|November|December) +(?P<dia>[1-9]|[12]\d|3[01]), +(?P<anio>[1-9]\d{0,3}) +(?P<hora>[1-9]|1[0-2]):(?P<minuto>[0-5]\d) +(?P<ampm>am|pm)")
 ER_TIEMPO_F3 = re.compile(r"(?P<hora>[01]\d|2[0-3]):(?P<minuto>[0-5]\d):(?P<segundo>[0-5]\d) +(?P<dia>0[1-9]|[12]\d|3[01])/(?P<mes>0[1-9]|1[0-2])/(?P<anio>\d{4})")
 
 ER_COORD_F1 = re.compile(r"(?P<lat>[+-]?(0|[1-9]\d*)\.\d+) *, *(?P<lon>[+-]?(0|[1-9]\d*)\.\d+)")
