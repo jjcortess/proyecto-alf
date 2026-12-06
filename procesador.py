@@ -89,9 +89,9 @@ def formatear_tiempo(tiempo,f):
 
 def dec_a_gms(ang, ne, sw):
     if ang < 0:
-        direcc = ne
-    else: 
         direcc = sw
+    else: 
+        direcc = ne
 
     vabs = abs(ang)
     grados = int(vabs)
@@ -114,12 +114,7 @@ def formatear_coord(coord, f):
     long= coord[1]
 
     if f == 1:
-        if lat == 0:
-            lat = 0.0
-        if long == 0: 
-            long = 0.0
-
-        return f"{lat},{long}"
+        return f"{lat}, {long}"
 
     lat_gms = dec_a_gms(lat, "N", "S")
     long_gms = dec_a_gms(long, "E", "W")
