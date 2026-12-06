@@ -144,7 +144,7 @@ def validar_linea(linea):
     for c in campos_bruto:
         campos.append(c.strip())
 
-    #campos = [tlf, nif o nie, tiempo, coord, prod, precio]
+    #campos = [tlf, nif o nie, tiempo, coord, prod, precio] lista no diccionario
 
     tlf = validar_telefono(campos[0])
     if tlf is None:
