@@ -171,6 +171,19 @@ def gms_a_decimal(grados, minutos, segundos, direccion):
     return res
 
 def validar_coordenadas(campo):
+    '''
+    Valida una coordenada geografica en formato 1, 2 o 3 y la convierte a decimal.
+
+    Prueba ER_COORD_F1, ER_COORD_F2 y ER_COORD_F3, transforma los formatos
+    sexagesimales a decimal mediante gms_a_decimal y verifica que la latitud
+    este en [-90, 90] y la longitud en [-180, 180].
+
+    Parametros:
+    campo (str): cadena con las coordenadas a validar.
+
+    Devuelve: list (Lista [lat, lon]) de float en formato decimal o None
+    si el formato o los rangos geograficos no son validos.
+    '''
     coincidencia =const.ER_COORD_F1.fullmatch(campo)
     if coincidencia is not None:
         lat = float(coincidencia.group("lat"))
@@ -201,12 +214,33 @@ def validar_coordenadas(campo):
     return [lat, lon]
 
 def validar_precio(campo):
+    '''
+    Valida el formato de un precio.
+
+    Comprueba con ER_PRECIO que sea un precio valido.
+
+    Parametros:
+    campo (str): cadena con el precio a comprobar.
+
+    Devuelve: str el mismo campo si es correcto o None si no lo es.
+    '''
     if const.ER_PRECIO.fullmatch(campo) is None:
         return None
     return campo
 
 def validar_linea(linea):
+    '''
+    Valida una linea completa del registro de compras y extrae sus campos estructurados.
 
+    Comprueba que la linea no este vacia, que tenga exactamente 6 campos separados
+    por punto y coma y que cada uno supere su validacion sintactica y semantica.
+
+    Parametros:
+    linea (str): linea leida del fichero de registros.
+
+    Devuelve: list (Lista [tlf, nif, tiempo, coord, prod, precio]) con los datos
+    validados y convertidos, o None si la linea o alguno de sus campos es invalido.
+    '''
     linea_limpia = linea.strip()
     if not linea_limpia:
         return None
