@@ -1,7 +1,29 @@
+'''
+Validacion de las lineas de datos y sus campos/formatos..
+
+@author: Juan José Cortés Arnaldos, Raúl Sánchez Ayala
+
+Valida cada uno de los campos de una linea haciendo uso de
+las ER definidas en constantes.py y hace las comprobaciones
+necesarias (letra del NIF/NIE, años bisiestos,
+rangos de coordenadas y paso a listas de datos).
+
+Dependencias:
+constantes
+'''
+
 import constantes as const
 
 
 def validar_telefono(campo):
+    '''
+    Valida un telefono y lo normaliza.
+
+    Parametros: 
+    campo (str): cadena con el telefono en el formato deseado sin espacios al principio y al final
+
+    Devuelve str si el telefono es valido y el str es el telefono con el +34 o None si no lo es
+    '''
 
     if const.ER_TLF.fullmatch(campo) is None:
         return None
@@ -10,10 +32,27 @@ def validar_telefono(campo):
 
 
 def letra_dni(num):
+    '''
+    Calcula la letra de control de un DNI o NIE a partir de su numero.
+
+    Precondicion: num debe ser un entero de 8 cifras.
+    Devuelve el caracter correspondiente.
+    '''
     return const.LETRAS_DNI[num%23]
 
 def validar_nif(campo):
+    '''
+    Valida un NIF o NIE.
 
+    Comprueba la expresion con ER_NIF, sustituye la letra inicial de los
+    NIE y verifica que la letra calculada coincida.
+
+    Parametros:
+    campo (str): NIF o NIE a comprobar.
+
+    Devuelve 
+    str el mismo campo si es correcto o None si no lo es 
+    '''
     coincidencia = const.ER_NIF.fullmatch(campo)
 
     if coincidencia is not None:
@@ -32,9 +71,20 @@ def validar_nif(campo):
 
 
 def es_bisiesto(anio):
+    '''
+    Devuelve True si anio es bisiesto y False si no.
+    '''
     return (anio%4 == 0 and anio%100 != 0) or (anio%400 == 0)
 
 def fecha_valida(anio, mes, dia):
+    '''
+    Comprueba si una fecha (anio, mes, dia) es valida.
+
+    Precondiciones: anio, mes, dia son int y asumimos que mes 
+    entre 1 y 12 pues ha sido validado por la ER antes
+
+    Devuelve True si la fecha es valida False si no.
+    '''
 
     if anio < 1 or anio > 9999:
         return False
@@ -50,6 +100,19 @@ def fecha_valida(anio, mes, dia):
 
 
 def validar_tiempo(campo):
+    '''
+    Valida un tiempo en formato 1, 2 o 3.
+
+    Prueba ER_TIEMPO_F1, ER_TIEMPO_F2 y ER_TIEMPO_F3, 
+    y verifica que la fecha sea valida.
+
+    Parametros 
+    campo (str): cadena con la fecha y hora a validar.
+
+    Devuelve: list (Lista [anio, mes, dia, hora, minuto, segundo]) de enteros 
+    o None el formato o la fecha o el instante no son validos.
+    '''
+    
     coincidencia = const.ER_TIEMPO_F1.fullmatch(campo)
     if coincidencia is not None:
         anio = int(coincidencia.group("anio"))
@@ -90,6 +153,18 @@ def validar_tiempo(campo):
     return [anio,mes,dia,hora,minuto,segundo]
 
 def gms_a_decimal(grados, minutos, segundos, direccion):
+    '''
+    Convierte una coordenada en grados, minutos y segundos a decimal.
+
+    Le pone el signo negativo si la direccion es negativa (S o W, salvo cuando es 0)
+
+    Parametros: grados(int): grados, en valor absoluto.
+    minutos(int): minutos, entre 0 y 59
+    segundos(float): segundos con decimales, entre 0<=s<60
+    direccion(str): N,S,E,W
+
+    Devuelve: float, el valor de la coordenada en decimales con signo.
+    '''
     res = grados+minutos/60 + segundos/3600
     if (res!= 0) and (direccion=="S" or direccion=="W"):
         res = -res

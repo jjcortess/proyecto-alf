@@ -1,3 +1,17 @@
+'''
+Constantes y expresiones regulares del analizador de registros.
+
+@author: Juan José Cortés Arnaldos, Raúl Sánchez Ayala
+
+Centraliza los valores de configuracion por defecto del proyecto, las tablas de
+conversion y todas las expresiones regulares precompiladas que usan los demas modulos.
+
+Dependencias
+------------
+re 
+'''
+
+
 import re
 
 

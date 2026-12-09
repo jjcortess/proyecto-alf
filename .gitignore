@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Editores (PyCharm / VS Code)
+.idea/
+.vscode/
+
+# Archivos del sistema operativo
+__MACOSX/
+.DS_Store
+Thumbs.db
