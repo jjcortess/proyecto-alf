@@ -1,0 +1,14 @@
+# Normalizar con formatos de salida para tiempo y coordenadas: 2 y 3 -> sal01.txt
+python3 main.py -normaliza log.txt
+
+# Filtrar por teléfono -> sal02.txt
+python3 main.py -telefono log.txt "234-947-658"
+
+# Filtrar por NIF -> sal03.txt
+python3 main.py -nif log.txt 76776942-K 
+
+# Normalizar con formatos de salida para tiempo y coordenadas: 1 y 2 -> sal04.txt
+python3 main.py -normaliza log.txt 1 2
+
+# Normalizar con formatos de salida para tiempo y coordenadas: 3 y 1 -> sal05.txt
+python3 main.py -normaliza log.txt 3 1 

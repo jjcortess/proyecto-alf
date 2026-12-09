@@ -114,7 +114,7 @@ def formatear_coord(coord, f):
     long= coord[1]
 
     if f == 1:
-        return f"{lat:.8f}, {long:.8f}"
+        return f"{lat}, {long}"
 
     lat_gms = dec_a_gms(lat, "N", "S")
     long_gms = dec_a_gms(long, "E", "W")
