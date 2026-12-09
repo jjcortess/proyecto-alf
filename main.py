@@ -25,7 +25,7 @@ def main():
             exit(1)
 
     elif opcion == "-telefono" and len(sys.argv) == 4:
-        procesador.telefono(fichero, sys.argv[3])
+        procesador.filtrar_telefono(fichero, sys.argv[3])
 
     elif opcion == "-nif" and len(sys.argv) == 4:
         procesador.filtrar_nif(fichero, sys.argv[3])

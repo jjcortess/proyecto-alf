@@ -89,9 +89,9 @@ def validar_tiempo(campo):
 
     return [anio,mes,dia,hora,minuto,segundo]
 
-def gms_decimal(grados, minutos, segundos, direccion):
+def gms_a_decimal(grados, minutos, segundos, direccion):
     res = grados+minutos/60 + segundos/3600
-    if direccion=="S" or direccion=="W":
+    if (res!= 0) and (direccion=="S" or direccion=="W"):
         res = -res
     return res
 
@@ -107,13 +107,13 @@ def validar_coordenadas(campo):
         if coincidencia is None:
             return None
 
-        lat = gms_decimal(
+        lat = gms_a_decimal(
             int(coincidencia.group("lat_g")),
             int(coincidencia.group("lat_m")),
             float(coincidencia.group("lat_s")),
             coincidencia.group("lat_dir")
         )
-        lon = gms_decimal(
+        lon = gms_a_decimal(
             int(coincidencia.group("lon_g")),
             int(coincidencia.group("lon_m")),
             float(coincidencia.group("lon_s")),
