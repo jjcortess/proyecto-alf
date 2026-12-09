@@ -99,13 +99,6 @@ def dec_a_gms(ang, ne, sw):
     minutos = int(resto)
     segundos = round((resto - minutos) * 60, 4)
 
-    if segundos >= 60.0:
-        segundos = 0
-        minutos = minutos+1
-    if minutos >= 60.0: 
-        minutos = 0
-        grados = grados+1
-
     return [grados, minutos, segundos, direcc]
 
 
