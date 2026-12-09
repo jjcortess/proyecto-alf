@@ -37,7 +37,7 @@ def filtrar_telefono(fichero, telefono):
             if datos_linea is None:
                 continue
             if datos_linea[0] == telefono:
-                print(linea.rstrip("\r\n"))
+                print(linea.strip("\r\n"))
         f.close()
     except Exception:
         exit(1)
@@ -67,7 +67,7 @@ def filtrar_nif(fichero, nif):
             if datos_linea is None:
                 continue
             if datos_linea[1] == nif:
-                print(linea.rstrip("\r\n"))
+                print(linea.strip("\r\n"))
         f.close()
     except Exception:
         exit(1)
@@ -101,7 +101,7 @@ def filtrar_intervalo(fichero, desde, hasta):
             if datos_linea is None:
                 continue
             if desde <= datos_linea[2] <= hasta:
-                print(linea.rstrip("\r\n"))
+                print(linea.strip("\r\n"))
         f.close()
     except Exception:
         exit(1)
